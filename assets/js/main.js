@@ -1,156 +1,152 @@
-/* OnIt.Marketing — interactie */
+/* OnIt Marketing — menu, filter en contactformulier */
 (function () {
   "use strict";
-
-  document.documentElement.classList.add("js");
-
-  /* ---------- Header: achtergrond bij scrollen ---------- */
-  var header = document.querySelector(".site-header");
-  function onScroll() {
-    header.classList.toggle("scrolled", window.scrollY > 20);
-  }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 
   /* ---------- Mobiel menu ---------- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
 
   function setMenu(open) {
+    if (!toggle) return;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
     nav.classList.toggle("open", open);
-    header.classList.toggle("menu-open", open);
+    document.body.classList.toggle("menu-open", open);
   }
-  toggle.addEventListener("click", function () {
-    setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
+  /* ---------- Dropdown Diensten ---------- */
+  document.querySelectorAll(".has-dropdown").forEach(function (item) {
+    var btn = item.querySelector(".dropdown-toggle");
+    btn.addEventListener("click", function () {
+      var open = !item.classList.contains("open");
+      item.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    item.addEventListener("focusout", function (e) {
+      if (!item.contains(e.relatedTarget) && window.matchMedia("(min-width: 981px)").matches) {
+        item.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
   });
-  nav.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
-  });
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setMenu(false);
+    if (e.key !== "Escape") return;
+    setMenu(false);
+    document.querySelectorAll(".has-dropdown.open").forEach(function (item) {
+      item.classList.remove("open");
+      item.querySelector(".dropdown-toggle").setAttribute("aria-expanded", "false");
+    });
   });
 
-  /* ---------- Actieve menu-link ---------- */
-  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
-  var sections = links
-    .map(function (a) { return document.querySelector(a.getAttribute("href")); })
-    .filter(Boolean);
-
+  /* ---------- Reveal bij scrollen ---------- */
+  var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    var navObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        links.forEach(function (a) {
-          a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach(function (s) { navObserver.observe(s); });
-
-    /* ---------- Reveal-animaties ---------- */
-    var revealObserver = new IntersectionObserver(function (entries, obs) {
+    var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-          obs.unobserve(entry.target);
+          io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-    document.querySelectorAll(".reveal").forEach(function (el, i) {
-      el.style.transitionDelay = (i % 4) * 80 + "ms";
-      revealObserver.observe(el);
-    });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
   } else {
-    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
+    reveals.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ---------- Dienst vooraf aanvinken via links ---------- */
-  document.querySelectorAll("[data-service]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      var value = link.getAttribute("data-service");
-      var box = document.querySelector('.chips input[value="' + value + '"]');
-      if (box) box.checked = true;
+  /* ---------- Filter op cases-pagina ---------- */
+  var filter = document.querySelector(".filter");
+  if (filter) {
+    var buttons = filter.querySelectorAll("button");
+    var cards = document.querySelectorAll(".case-card[data-dienst]");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var value = btn.getAttribute("data-filter");
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        cards.forEach(function (card) {
+          var diensten = card.getAttribute("data-dienst").split(" ");
+          card.hidden = value !== "alle" && diensten.indexOf(value) === -1;
+          if (!card.hidden) card.classList.add("visible");
+        });
+      });
     });
-  });
+  }
 
   /* ---------- Contactformulier ----------
-     De site is statisch, dus het formulier opent het e-mailprogramma van de bezoeker
-     met een ingevuld bericht. Wil je berichten direct ontvangen zonder e-mailprogramma,
-     koppel dan een formulierdienst (bijv. Formspree of Netlify Forms) via FORM_ENDPOINT. */
-  var FORM_ENDPOINT = ""; // bijv. "https://formspree.io/f/xxxxxxx"
-  var MAIL_TO = "info@onitmarketing.nl";
-
+     Zet in contact.html bij het formulier de action op je eigen Formspree-adres
+     (bijv. https://formspree.io/f/abcdwxyz). Zolang dat niet is ingesteld, opent
+     het formulier het e-mailprogramma van de bezoeker met een ingevuld bericht. */
   var form = document.getElementById("contact-form");
-  var status = form.querySelector(".form-status");
+  if (form) {
+    var status = form.querySelector(".form-status");
+    var MAIL_TO = form.getAttribute("data-mailto") || "";
 
-  function setStatus(msg, type) {
-    status.textContent = msg;
-    status.className = "form-status" + (type ? " " + type : "");
-  }
+    var setStatus = function (msg, type) {
+      status.textContent = msg;
+      status.className = "form-status" + (type ? " " + type : "");
+    };
 
-  function validate() {
-    var ok = true;
-    ["naam", "email", "bericht"].forEach(function (id) {
-      var el = form.elements[id];
-      var valid = el.value.trim() !== "" && (el.type !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
-      el.classList.toggle("invalid", !valid);
-      el.setAttribute("aria-invalid", String(!valid));
-      if (!valid && ok) { el.focus(); ok = false; }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var ok = true;
+      ["naam", "email", "vraag"].forEach(function (name) {
+        var el = form.elements[name];
+        var v = el.value.trim();
+        var valid = v !== "" && (name !== "email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.classList.toggle("invalid", !valid);
+        el.setAttribute("aria-invalid", String(!valid));
+        if (!valid && ok) { el.focus(); ok = false; }
+      });
+      if (!ok) {
+        setStatus("Vul je naam, een geldig e-mailadres en je vraag in.", "error");
+        return;
+      }
+
+      var data = new FormData(form);
+      var action = form.getAttribute("action") || "";
+
+      if (action.indexOf("formspree.io/f/") !== -1 && action.indexOf("JOUW-CODE") === -1) {
+        setStatus("Bezig met versturen...");
+        fetch(action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+          .then(function (res) {
+            if (!res.ok) throw new Error("Verzenden mislukt");
+            form.reset();
+            setStatus("Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.", "success");
+          })
+          .catch(function () {
+            setStatus("Er ging iets mis. Mail ons gerust direct via " + MAIL_TO + ".", "error");
+          });
+        return;
+      }
+
+      var body =
+        "Naam: " + data.get("naam") + "\n" +
+        "E-mail: " + data.get("email") + "\n" +
+        (data.get("telefoon") ? "Telefoon: " + data.get("telefoon") + "\n" : "") +
+        "\n" + data.get("vraag");
+      window.location.href = "mailto:" + MAIL_TO +
+        "?subject=" + encodeURIComponent("Vraag via de website van " + data.get("naam")) +
+        "&body=" + encodeURIComponent(body);
+      setStatus("Je e-mailprogramma wordt geopend. Verstuur het bericht daar om het af te ronden.", "success");
     });
-    return ok;
+
+    form.addEventListener("input", function (e) {
+      if (e.target.classList.contains("invalid") && e.target.value.trim() !== "") {
+        e.target.classList.remove("invalid");
+        e.target.removeAttribute("aria-invalid");
+      }
+    });
   }
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!validate()) {
-      setStatus("Vul je naam, een geldig e-mailadres en je bericht in.", "error");
-      return;
-    }
-
-    var data = new FormData(form);
-    var diensten = data.getAll("dienst");
-
-    if (FORM_ENDPOINT) {
-      setStatus("Bezig met versturen...");
-      fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (res) {
-          if (!res.ok) throw new Error();
-          form.reset();
-          setStatus("Bedankt! We nemen binnen één werkdag contact met je op.", "success");
-        })
-        .catch(function () {
-          setStatus("Er ging iets mis. Mail ons gerust direct via " + MAIL_TO + ".", "error");
-        });
-      return;
-    }
-
-    var body =
-      "Naam: " + data.get("naam") + "\n" +
-      (data.get("bedrijf") ? "Bedrijf: " + data.get("bedrijf") + "\n" : "") +
-      "E-mail: " + data.get("email") + "\n" +
-      (data.get("telefoon") ? "Telefoon: " + data.get("telefoon") + "\n" : "") +
-      (diensten.length ? "Interesse in: " + diensten.join(", ") + "\n" : "") +
-      "\n" + data.get("bericht");
-
-    var subject = "Kennismaking via de website" + (data.get("bedrijf") ? " – " + data.get("bedrijf") : "");
-    window.location.href = "mailto:" + MAIL_TO +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-
-    setStatus("Je e-mailprogramma wordt geopend met je bericht. Verstuur het daar om het af te ronden.", "success");
+  /* ---------- Jaartal ---------- */
+  document.querySelectorAll("[data-year]").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
   });
-
-  form.addEventListener("input", function (e) {
-    if (e.target.classList.contains("invalid") && e.target.value.trim() !== "") {
-      e.target.classList.remove("invalid");
-      e.target.removeAttribute("aria-invalid");
-    }
-  });
-
-  /* ---------- Jaartal in footer ---------- */
-  var year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
 })();
