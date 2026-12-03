@@ -483,6 +483,19 @@ html:not(.js) .vt-card { display: none; }
 }
 .logo-slot img { max-height: 60%; width: auto; }
 
+/* Bewegende logoband: main.js zet de logo's in twee identieke groepen
+   die eindeloos naar links schuiven. Vakjes houden dezelfde maat als in het raster. */
+.logos.is-marquee {
+  --per: 6; display: block; overflow: hidden; container-type: inline-size;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.logos-track { display: flex; width: max-content; animation: logos-scroll 28s linear infinite; }
+.logos-group { display: flex; gap: 18px; padding-right: 18px; }
+.logos.is-marquee .logo-slot { flex: 0 0 calc((100cqw - (var(--per) - 1) * 18px) / var(--per)); }
+@media (hover: hover) { .logos.is-marquee:hover .logos-track { animation-play-state: paused; } }
+@keyframes logos-scroll { to { transform: translateX(-50%); } }
+
 /* ---------- Team ---------- */
 .team { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 .member { margin: 0; border-radius: var(--radius-lg); overflow: hidden; }
@@ -700,6 +713,7 @@ html:not(.js) .vt-card { display: none; }
   .nav-link { padding: 10px 11px; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .logos { grid-template-columns: repeat(3, 1fr); }
+  .logos.is-marquee { --per: 3; }
 }
 
 @media (max-width: 980px) {
@@ -762,6 +776,7 @@ html:not(.js) .vt-card { display: none; }
   .grid-2, .grid-3, .team, .stats, .field-row { grid-template-columns: 1fr; }
   .steps, .steps.four { grid-template-columns: 1fr; }
   .logos { grid-template-columns: repeat(2, 1fr); }
+  .logos.is-marquee { --per: 2; }
   .service-card { padding: 32px 24px; }
   .photo-card { padding: 0; min-height: 0; }
   .photo-card .sc-content { padding: 220px 24px 32px; }

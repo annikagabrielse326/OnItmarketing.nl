@@ -103,6 +103,27 @@
     });
   });
 
+  /* ---------- Bewegende klantlogo's ----------
+     Zet de logo's in twee identieke groepen (de tweede alleen voor de naadloze herhaling)
+     zodat ze eindeloos naar links schuiven. Bij 'minder beweging' blijft het raster staan. */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".logos").forEach(function (logos) {
+      var slots = logos.querySelectorAll(".logo-slot");
+      if (!slots.length) return;
+      var track = document.createElement("div");
+      track.className = "logos-track";
+      var group = document.createElement("div");
+      group.className = "logos-group";
+      slots.forEach(function (slot) { group.appendChild(slot); });
+      var copy = group.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      track.appendChild(group);
+      track.appendChild(copy);
+      logos.appendChild(track);
+      logos.classList.add("is-marquee");
+    });
+  }
+
   /* ---------- Filter op cases-pagina ---------- */
   var filter = document.querySelector(".filter");
   if (filter) {
