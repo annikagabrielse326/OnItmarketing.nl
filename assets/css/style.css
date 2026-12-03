@@ -400,9 +400,13 @@ html:not(.js) .vt-card { display: none; }
 /* ---------- Cases ---------- */
 .case-card {
   display: flex; flex-direction: column; text-decoration: none; color: inherit;
-  border-radius: var(--radius-lg); overflow: hidden; transition: transform .3s, box-shadow .3s;
+  border-radius: var(--radius-lg); overflow: hidden; transition: translate .3s ease, box-shadow .3s ease;
 }
-.case-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+/* Hover-lift via 'translate', zodat de scroll-animatie (transform) hem niet overschrijft */
+.js .case-card.reveal { transition: opacity .7s ease, transform .7s ease, translate .3s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .case-card:hover { translate: 0 -6px; box-shadow: var(--shadow); }
+}
 .case-card .case-body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
 .case-card h2, .case-card h3 { font-size: 1.15rem; font-weight: 600; color: var(--navy); line-height: 1.35; }
 .case-card .case-service { color: var(--bordeaux); font-weight: 600; margin-bottom: 1em; }
