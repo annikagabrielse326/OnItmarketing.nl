@@ -22,6 +22,7 @@ Ga daarna naar http://localhost:8000.
 | `website-ontwikkeling.html` | Website ontwikkeling |
 | `huisstijl-ontwikkeling.html` | Huisstijl ontwikkeling |
 | `cases.html` | Cases-overzicht met filter |
+| `case-wentehoeve.html` | Case: De Wentehoeve (huisstijl ontwikkeling). De klantquote staat klaar als opmerking in de code. |
 | `case-onit-marketing.html` | Case: ons eigen merk (huisstijl ontwikkeling) |
 | `case-1.html`, `case-2.html`, `case-3.html` | Case-detailpagina's (sjabloon, nog niet op de Cases-pagina) |
 | `over-ons.html` | Over ons |

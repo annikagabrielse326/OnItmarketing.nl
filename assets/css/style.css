@@ -859,3 +859,12 @@ html:not(.js) .vt-card { display: none; }
 @media (max-width: 720px) {
   .brand-logos, .swatches, .stats.stats-2 { grid-template-columns: 1fr; }
 }
+
+/* Case met een afbeelding van de klant (bijv. logo uit het huisstijlhandboek) */
+.case-visual-img::after { display: none; }
+.case-visual-img img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+.case-visual-img.wentehoeve { background: #868786; }
+.brand-logos.two { grid-template-columns: 1fr 1fr; }
+.bl-photo { border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; box-shadow: inset 0 0 0 1.5px var(--navy-10); }
+.bl-photo img { display: block; width: 100%; height: auto; }
+@media (max-width: 720px) { .brand-logos.two { grid-template-columns: 1fr; } }
