@@ -823,9 +823,12 @@ html:not(.js) .vt-card { display: none; }
    De lijn tekent zich van links naar rechts; elk punt verschijnt zodra de lijn er is.
    Posities staan per punt in --x en --y (procenten van de grafiek). */
 .growth { position: relative; height: 680px; }
-.growth-head { position: relative; z-index: 2; max-width: 32rem; width: fit-content; margin-left: 3px; padding: 4px 16px 14px 37px; background: var(--blue); }
+.growth-head { position: relative; z-index: 2; max-width: 32rem; padding: 4px 0 0 max(0px, calc(84px - (50vw - 50%))); }
 .growth-head p { margin-bottom: 0; }
-.growth-chart { position: absolute; inset: 0 var(--gutter, 24px) 0; }
+.growth-cta { margin: 28px 0 0; }
+/* De grafiek loopt van rand tot rand van het lichtblauwe blok; de lijn verdwijnt rechtsboven uit beeld */
+.section-navy:has(.growth) { overflow: hidden; }
+.growth-chart { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw + 52px); right: calc(50% - 50vw + 12px); }
 .growth-grid, .growth-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .growth-grid path { fill: none; stroke: var(--navy-10); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .growth-grid .axis { stroke: var(--navy-70); stroke-width: 2; }
@@ -842,7 +845,6 @@ html:not(.js) .vt-card { display: none; }
 .gp-text { position: absolute; left: 40px; top: -14px; width: 100%; }
 .gp h3 { font-size: 1.08rem; margin-bottom: .3em; color: var(--navy); }
 .gp p { margin: 0; font-size: 1rem; color: var(--navy-70); }
-.growth-cta { position: absolute; right: var(--gutter, 24px); bottom: 0; z-index: 2; margin: 0; }
 
 /* Animatie (alleen met JavaScript; zonder JS staat alles er meteen) */
 .js .growth-line { clip-path: inset(0 100% 0 0); transition: clip-path 3s cubic-bezier(.45, .05, .35, 1); }
@@ -861,8 +863,8 @@ html:not(.js) .vt-card { display: none; }
 /* Mobiel en tablet: verticale lijn met de punten eronder, die van boven naar beneden verschijnen */
 @media (max-width: 860px) {
   .growth { height: auto; }
-  .growth-head { padding: 0; margin-left: 0; }
-  .growth-chart { position: relative; inset: auto; margin-top: 40px; padding-left: 64px; }
+  .growth-head { padding: 0; }
+  .growth-chart { position: relative; left: auto; right: auto; top: auto; bottom: auto; margin-top: 40px; padding-left: 64px; }
   .growth-grid, .growth-line { display: none; }
   .growth-chart::before {
     content: ""; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 4px; border-radius: 4px; background: var(--navy);
@@ -873,5 +875,4 @@ html:not(.js) .vt-card { display: none; }
   .gp { position: relative; left: auto; top: auto; width: auto; min-height: 48px; }
   .gp-dot { left: -41px; top: 24px; }
   .gp-text { position: static; padding-top: 10px; }
-  .growth-cta { position: static; margin-top: 40px; }
 }
