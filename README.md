@@ -1,4 +1,4 @@
-# OnIt Marketing website
+# OnIt. Marketing website
 
 Statische website in HTML, CSS en een beetje JavaScript. Er is geen build-stap nodig: upload alle bestanden naar je hosting en de site werkt.
 
@@ -67,11 +67,26 @@ Stel je het anders in, dan heb je een cookiebanner nodig die vooraf toestemming 
 
 ## Huisstijl
 
-- Kleuren (alleen uit het logo): donkerblauw `#101D3B`, gebroken wit `#F4F4F4`, koraal `#FF564B`, mint `#5FF0C7`. Ze staan bovenaan in `assets/css/style.css`.
-- Lettertype: Montserrat (via Google Fonts).
-- Logo's in `assets/img/`:
-  - `logo.svg` en `logo-donker.svg`: volledig logo voor een donkere of lichte achtergrond.
-  - `logo-woordmerk.svg` en `logo-woordmerk-donker.svg`: zonder "MARKETING", voor kleine formaten.
+Volgens het huisstijlhandboek. De kleuren staan bovenaan in `assets/css/style.css`.
+
+- **Kleuren**
+  - Lichtblauw `#B4DAFA` met bordeaux `#650B1C`: de merkcombinatie (header, hero bovenaan elke pagina, uitgelichte blokken).
+  - Donkerblauw `#253441`: alle knoppen en call-to-actions, en de tekstkleur.
+  - Beige `#FFF8F8`: achtergrond van de website.
+  - Bordeaux: footer, koppen en donkere accentvlakken.
+- **Lettertypes**: het handboek gebruikt Bernoru Black Expanded (koppen) en Agrandir (tekst). Die vragen een weblicentie, daarom gebruikt de site nu de gratis Google Fonts **Unbounded** (koppen) en **Hanken Grotesk** (tekst).
+  Echte lettertypes inbouwen zodra je een weblicentie hebt:
+  1. Zet de `.woff2`-bestanden in `assets/fonts/`.
+  2. Voeg bovenaan `style.css` een `@font-face` toe per bestand.
+  3. Pas `--font-head` en `--font` in `:root` aan en haal de Google Fonts-regel weg uit de `<head>` van elke pagina.
+- **Logo's** in `assets/img/` (vector, uit het handboek gehaald):
+  - `onit-logo-beige.svg`: primair logo in beige, voor donkere achtergronden (footer).
+  - `onit-logo-bordeaux.svg`: primair logo in bordeaux, voor lichte achtergronden.
+  - `onit-woordmerk-bordeaux.svg` en `onit-woordmerk-beige.svg`: secundair logo zonder "MARKETING" (header) in bordeaux en beige.
+  - `onit-beeldmerk.svg`: tertiair logo "It", gebruikt als subtiel watermerk.
+  - `onit-icoon.svg`: het websiteicoon (favicon), tertiair logo "It" in bordeaux op een lichtblauwe cirkel. Daarnaast `favicon.ico` in de hoofdmap en PNG-versies (`onit-icoon-32.png`, `onit-icoon-192.png`, `onit-apple-touch-icon.png`) voor browsers en telefoons.
+- **Merkteken**: het streepje boven de "It" uit het logo staat boven de belangrijkste koppen en in de beeldelementen.
+- **Tone of voice**: we spreken de lezer aan met "je", schrijven over onszelf in de wij-vorm, beginnen bij de behoefte van de ondernemer en gebruiken op de website geen emoji's. De slogan is "You name it, we're OnIt!". Onze naam schrijven we als "OnIt. Marketing" of kort "OnIt.".
 
 ## Juridische teksten
 

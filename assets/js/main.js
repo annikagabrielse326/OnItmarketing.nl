@@ -118,7 +118,7 @@
           .then(function (res) {
             if (!res.ok) throw new Error("Verzenden mislukt");
             form.reset();
-            setStatus("Bedankt voor je bericht! We nemen zo snel mogelijk contact met je op.", "success");
+            setStatus("Bedankt voor je bericht. We nemen zo snel mogelijk contact met je op.", "success");
           })
           .catch(function () {
             setStatus("Er ging iets mis. Mail ons gerust direct via " + MAIL_TO + ".", "error");
