@@ -50,6 +50,7 @@ Alle tijdelijke teksten staan tussen vierkante haken. Zoek in alle bestanden op 
 - **Waardenblok** (`index.html` en `over-ons.html`): zet een foto in het lege blok `<div class="vt-photo"></div>`, bijv. `<div class="vt-photo"><img src="assets/img/waarden.jpg" alt="Naomi en Annika aan het werk"></div>`. Staand formaat werkt het best (4:5). Op een telefoon verschijnt de foto boven de koppen zodra hij erin staat.
 - **Dienstenpagina** (`diensten.html`): zet bij Social media beheer en Website ontwikkeling een foto in het lege blok `<div class="service-photo reveal"></div>`, bijv. `<div class="service-photo reveal"><img src="assets/img/dienst-social.jpg" alt="Korte omschrijving van de foto"></div>`. Vierkant formaat werkt het best (1:1); de foto wordt netjes bijgesneden.
 - **Dienstpagina's** (`social-media-beheer.html`, `website-ontwikkeling.html`, `huisstijl-ontwikkeling.html`): het blok met koppen heeft per kop een eigen fotovak in `<div class="vt-photos">`, in dezelfde volgorde als de koppen (achter elk vak staat de naam van de kop). Zet de foto in het lege vak, bijv. `<div class="vt-photo"><img src="assets/img/strategie.jpg" alt="Korte omschrijving"></div>`. Laat bij het eerste vak `is-shown` staan. Staand formaat werkt het best (4:5).
+- **Blogvakken** (`blog.html` en onder elk artikel): zet een omslagfoto in het gekleurde vlak, op de plek van de opmerking `<!-- Omslagfoto ... -->`, bijv. `<img src="assets/img/blog-huisstijl.jpg" alt="">`. Liggend formaat werkt het best (16:9). Doe dit bij elk blogvak van hetzelfde artikel.
 
 ## Contactformulier
 

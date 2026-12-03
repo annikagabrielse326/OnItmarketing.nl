@@ -558,8 +558,15 @@ html:not(.js) .vt-card { display: none; }
 .article-cta .btn-row { margin-top: 24px; }
 
 /* Blog */
-.blog-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: var(--radius-lg); overflow: hidden; transition: transform .3s, box-shadow .3s; }
-.blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.blog-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: var(--radius-lg); overflow: hidden; transition: translate .3s ease, box-shadow .3s ease; }
+/* Hover-lift via 'translate', zodat de scroll-animatie (transform) hem niet overschrijft */
+.js .blog-card.reveal { transition: opacity .7s ease, transform .7s ease, translate .3s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .blog-card:hover { translate: 0 -6px; box-shadow: var(--shadow); }
+}
+/* Omslagfoto van een blog; zolang die er niet is: gekleurd vlak met balkje en beeldmerk */
+.blog-visual .cv-bar { position: absolute; top: 30px; left: 30px; width: 64px; margin: 0; }
+.blog-visual img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
 .blog-card .case-visual { aspect-ratio: 16 / 9; }
 .blog-card .blog-body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
 .blog-card h3 { font-size: 1.15rem; line-height: 1.35; }
