@@ -238,19 +238,67 @@ strong { font-weight: 700; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 
 /* ---------- Kaarten: gedeelde basis ---------- */
-.value, .feature, .step, .case-card, .blog-card, .member, .service-card.alt {
+.feature, .step, .case-card, .blog-card, .member, .service-card.alt {
   background: var(--white); border: 1.5px solid var(--navy-10);
 }
-.section-navy .value, .section-navy .feature, .section-navy .step,
+.section-navy .feature, .section-navy .step,
 .section-navy .case-card, .section-navy .service-card.alt { background: var(--cream); border-color: transparent; }
 
-/* ---------- Kernwaarden ---------- */
-.values { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
-.value { grid-column: span 2; padding: 36px 32px; border-radius: var(--radius); transition: transform .3s, border-color .3s, box-shadow .3s; }
-.value:nth-child(4) { grid-column: 2 / span 2; }
-.value:hover { transform: translateY(-5px); border-color: var(--bordeaux); box-shadow: var(--shadow-sm); }
-.value p { margin: 0; color: var(--navy-70); }
-.section-navy .value p { color: var(--navy-70); }
+/* ---------- Kernwaarden: koppen onder elkaar met uitlegkaart ---------- */
+.values-tabs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.vt-list { border-top: 2px solid var(--navy); }
+.vt-item { border-bottom: 2px solid var(--navy); }
+.vt-head {
+  display: block; width: 100%; margin: 0; padding: 18px 0; border: 0; cursor: pointer; text-align: left;
+  background: transparent; color: var(--bordeaux);
+  font-family: var(--font-head); font-weight: 700; font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.2; letter-spacing: -.02em;
+  transition: background-color .3s ease, padding .3s ease;
+}
+.vt-label { display: inline-block; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.vt-head:hover .vt-label, .vt-head:focus-visible .vt-label { transform: translateX(14px); }
+.vt-item.is-active .vt-head { background: var(--blue); padding-left: 18px; padding-right: 18px; }
+.vt-item.is-active .vt-head .vt-label { transform: none; }
+.vt-head:focus-visible { outline-offset: -3px; }
+.vt-panel p { margin: 0; color: var(--navy-85); font-size: 1.08rem; }
+.js .vt-panel { display: none; }
+/* Desktop: de uitleg van de actieve kop staat visueel in de kaart, maar blijft hier leesbaar voor schermlezers */
+.js .vt-item.is-active .vt-panel { display: block; position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vt-panel { padding: 0 0 20px; }
+
+.vt-media { position: relative; min-height: 460px; }
+.vt-photo {
+  position: relative; overflow: hidden; width: 68%; aspect-ratio: 4 / 5; border-radius: var(--radius-lg);
+  background: var(--blue);
+}
+.vt-photo:empty::after {
+  /* zolang er geen foto is: beeldmerk als rustige vulling */
+  content: ""; position: absolute; inset: 30% 22%;
+  background: url("../img/onit-beeldmerk.svg") center / contain no-repeat; opacity: .1;
+}
+.vt-photo img { width: 100%; height: 100%; object-fit: cover; }
+.vt-card {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 54%;
+  padding: 36px 34px; border-radius: var(--radius-lg);
+  background: var(--bordeaux); color: var(--cream); box-shadow: var(--shadow);
+}
+.vt-card-title { color: var(--cream); font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; margin-bottom: .55em; }
+.vt-card-text { margin: 0; color: var(--cream-80); font-size: 1.08rem; line-height: 1.65; }
+.vt-card.is-changing .vt-card-title, .vt-card.is-changing .vt-card-text { opacity: 0; transform: translateY(8px); }
+.vt-card-title, .vt-card-text { transition: opacity .25s ease, transform .25s ease; }
+/* Zonder JavaScript: alle uitleg staat onder de koppen */
+html:not(.js) .vt-card { display: none; }
+
+@media (max-width: 860px) {
+  .values-tabs { grid-template-columns: 1fr; gap: 32px; }
+  .vt-media { min-height: 0; order: -1; }
+  .vt-card { display: none; }
+  .vt-photo { width: 100%; aspect-ratio: 16 / 10; }
+  .vt-media:has(.vt-photo:empty) { display: none; }
+  .js .vt-item.is-active .vt-panel { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .vt-item.is-active .vt-panel, .js .vt-item.is-active .vt-panel { background: var(--blue); padding: 0 18px 22px; }
+  .vt-head { padding: 16px 0; }
+  .vt-item.is-active .vt-head { padding: 16px 18px 10px; }
+}
 
 .icon-badge {
   width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 26px;
@@ -652,9 +700,6 @@ strong { font-weight: 700; }
   .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; gap: 56px; }
   .illus { margin: 0 auto; }
   .grid-3 { grid-template-columns: 1fr 1fr; }
-  .values { grid-template-columns: 1fr 1fr; }
-  .value, .value:nth-child(4) { grid-column: auto; }
-  .value:last-child { grid-column: 1 / -1; }
   .case-section { grid-template-columns: 1fr; gap: 12px; }
   .cta-box { grid-template-columns: 1fr; padding: 56px 44px; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -678,8 +723,7 @@ strong { font-weight: 700; }
   .home-hero { padding: 56px 0 88px; }
   .section-navy { margin: 0 8px; }
   .btn-row .btn { width: 100%; }
-  .grid-2, .grid-3, .team, .values, .stats, .field-row { grid-template-columns: 1fr; }
-  .value:last-child { grid-column: auto; }
+  .grid-2, .grid-3, .team, .stats, .field-row { grid-template-columns: 1fr; }
   .steps, .steps.four { grid-template-columns: 1fr; }
   .logos { grid-template-columns: repeat(2, 1fr); }
   .service-card { padding: 32px 24px; }

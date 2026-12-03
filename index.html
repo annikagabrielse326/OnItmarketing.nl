@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Unbounded:wght@600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -86,7 +86,38 @@
       <h2>Wat je van ons <span class="accent">mag verwachten</span></h2>
       <p>Je wilt je marketing met een gerust hart uit handen geven. Wij zijn Naomi en Annika, en dit beloven we je.</p>
     </div>
-    <div class="values"><article class="value reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/></svg></div><h3>Kwaliteit</h3><p>Alles wat je van ons krijgt is verzorgd, klopt tot in de details en past bij wie jij bent als bedrijf.</p></article><article class="value reveal"><div class="icon-badge coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><h3>Ontzorgen</h3><p>Je hoeft geen posts te bedenken en geen foto&rsquo;s aan te leveren. Dat regelen wij. Jij keurt goed en houdt het overzicht.</p></article><article class="value reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Resultaatgericht</h3><p>Mooie content alleen is niet genoeg. We meten wat je marketing oplevert en laten je dat ook zien.</p></article><article class="value reveal"><div class="icon-badge coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><h3>Persoonlijk en betrokken</h3><p>Je werkt met twee vaste gezichten die je bedrijf kennen. We denken mee en komen zelf met ideeën.</p></article><article class="value reveal"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></div><h3>Vernieuwend</h3><p>Marketing verandert snel. Wij volgen de trends, zodat jij dat niet hoeft te doen, en passen toe wat bij jouw bedrijf werkt.</p></article></div>
+    <div class="values-tabs reveal" data-values-tabs>
+    <div class="vt-list">
+      <div class="vt-item is-active">
+        <button class="vt-head" type="button" id="waarde-kop-1" aria-expanded="true" aria-controls="waarde-1"><span class="vt-label">Kwaliteit</span></button>
+        <div class="vt-panel" id="waarde-1" role="region" aria-labelledby="waarde-kop-1"><p>Alles wat je van ons krijgt is verzorgd, klopt tot in de details en past bij wie jij bent als bedrijf.</p></div>
+      </div>
+      <div class="vt-item">
+        <button class="vt-head" type="button" id="waarde-kop-2" aria-expanded="false" aria-controls="waarde-2"><span class="vt-label">Ontzorgen</span></button>
+        <div class="vt-panel" id="waarde-2" role="region" aria-labelledby="waarde-kop-2"><p>Je hoeft geen posts te bedenken en geen foto&rsquo;s aan te leveren. Dat regelen wij. Jij keurt goed en houdt het overzicht.</p></div>
+      </div>
+      <div class="vt-item">
+        <button class="vt-head" type="button" id="waarde-kop-3" aria-expanded="false" aria-controls="waarde-3"><span class="vt-label">Resultaatgericht</span></button>
+        <div class="vt-panel" id="waarde-3" role="region" aria-labelledby="waarde-kop-3"><p>Mooie content alleen is niet genoeg. We meten wat je marketing oplevert en laten je dat ook zien.</p></div>
+      </div>
+      <div class="vt-item">
+        <button class="vt-head" type="button" id="waarde-kop-4" aria-expanded="false" aria-controls="waarde-4"><span class="vt-label">Persoonlijk en betrokken</span></button>
+        <div class="vt-panel" id="waarde-4" role="region" aria-labelledby="waarde-kop-4"><p>Je werkt met twee vaste gezichten die je bedrijf kennen. We denken mee en komen zelf met ideeën.</p></div>
+      </div>
+      <div class="vt-item">
+        <button class="vt-head" type="button" id="waarde-kop-5" aria-expanded="false" aria-controls="waarde-5"><span class="vt-label">Vernieuwend</span></button>
+        <div class="vt-panel" id="waarde-5" role="region" aria-labelledby="waarde-kop-5"><p>Marketing verandert snel. Wij volgen de trends, zodat jij dat niet hoeft te doen, en passen toe wat bij jouw bedrijf werkt.</p></div>
+      </div>
+    </div>
+    <div class="vt-media">
+      <!-- Foto toevoegen: zet een <img> in .vt-photo, bijv. <img src="assets/img/waarden.jpg" alt="Naomi en Annika aan het werk"> -->
+      <div class="vt-photo"></div>
+      <div class="vt-card" aria-hidden="true">
+        <h3 class="vt-card-title">Kwaliteit</h3>
+        <p class="vt-card-text">Alles wat je van ons krijgt is verzorgd, klopt tot in de details en past bij wie jij bent als bedrijf.</p>
+      </div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -232,6 +263,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

@@ -60,6 +60,49 @@
     reveals.forEach(function (el) { el.classList.add("visible"); });
   }
 
+  /* ---------- Kernwaarden: koppen met uitlegkaart ----------
+     Desktop: klik op een kop en de uitleg verschijnt in de kaart rechts.
+     Mobiel: de uitleg klapt open onder de kop (nog eens tikken sluit hem). */
+  var mobile = window.matchMedia("(max-width: 860px)");
+  document.querySelectorAll("[data-values-tabs]").forEach(function (block) {
+    var items = block.querySelectorAll(".vt-item");
+    var card = block.querySelector(".vt-card");
+    var cardTitle = block.querySelector(".vt-card-title");
+    var cardText = block.querySelector(".vt-card-text");
+    var timer;
+
+    function select(item, allowClose) {
+      var closing = allowClose && item.classList.contains("is-active");
+      items.forEach(function (el) {
+        var on = el === item && !closing;
+        el.classList.toggle("is-active", on);
+        el.querySelector(".vt-head").setAttribute("aria-expanded", String(on));
+      });
+      if (closing || !card) return;
+      var title = item.querySelector(".vt-label").textContent;
+      var text = item.querySelector(".vt-panel p").innerHTML;
+      if (cardTitle.textContent === title) return;
+      clearTimeout(timer);
+      card.classList.add("is-changing");
+      timer = setTimeout(function () {
+        cardTitle.textContent = title;
+        cardText.innerHTML = text;
+        card.classList.remove("is-changing");
+      }, 200);
+    }
+
+    items.forEach(function (item) {
+      item.querySelector(".vt-head").addEventListener("click", function () {
+        select(item, mobile.matches);
+      });
+    });
+
+    // Terug naar desktop terwijl alles dicht is: open weer de eerste kop
+    mobile.addEventListener("change", function () {
+      if (!mobile.matches && !block.querySelector(".vt-item.is-active")) select(items[0], false);
+    });
+  });
+
   /* ---------- Filter op cases-pagina ---------- */
   var filter = document.querySelector(".filter");
   if (filter) {

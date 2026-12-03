@@ -45,6 +45,7 @@ Alle tijdelijke teksten staan tussen vierkante haken. Zoek in alle bestanden op 
 
 - **Team** (`over-ons.html`): vervang de inhoud van `.member-photo` door `<img src="assets/img/naomi.jpg" alt="Naomi">`. Er staat een voorbeeld in een opmerking bij de foto.
 - **Cases**: vervang het blok `case-visual` door een `<img>` van het project.
+- **Waardenblok** (`index.html` en `over-ons.html`): zet een foto in het lege blok `<div class="vt-photo"></div>`, bijv. `<div class="vt-photo"><img src="assets/img/waarden.jpg" alt="Naomi en Annika aan het werk"></div>`. Staand formaat werkt het best (4:5). Op een telefoon verschijnt de foto boven de koppen zodra hij erin staat.
 
 ## Contactformulier
 
