@@ -480,6 +480,9 @@ html:not(.js) .vt-card { display: none; }
   content: "\201C"; position: absolute; top: -30px; right: 36px; font-family: var(--font-head); font-size: 14rem; line-height: 1; font-weight: 800; color: var(--blue); opacity: .9;
 }
 .quote blockquote { margin: 0 0 28px; font-size: clamp(1.2rem, 2.1vw, 1.5rem); font-weight: 600; line-height: 1.5; max-width: 30em; position: relative; }
+/* ruimte voor het grote aanhalingsteken rechtsboven, zodat het niet over de tekst valt */
+.quote blockquote { padding-right: 120px; }
+@media (max-width: 720px) { .quote blockquote { padding-right: 0; padding-top: 40px; } }
 .quote blockquote p, .case-section .quote blockquote p { color: inherit; font-size: inherit; margin: 0; }
 .quote figcaption { font-size: 1.05rem; color: var(--cream-80); }
 .quote figcaption strong { color: var(--cream); display: block; font-size: 1.15rem; }
@@ -824,4 +827,35 @@ html:not(.js) .vt-card { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Case OnIt. Marketing (eigen merk) ---------- */
+.case-byline { margin: 18px 0 0; color: var(--navy-70); font-weight: 600; }
+.case-visual-logo { background: var(--bordeaux); }
+.case-visual-logo img { position: relative; z-index: 1; width: 58%; height: auto; }
+.case-aside { font-weight: 600; color: var(--bordeaux) !important; }
+.case-steps h3 { font-size: clamp(1.15rem, 1.8vw, 1.35rem); color: var(--bordeaux); margin: 48px 0 .6em; }
+.case-steps h3:first-child { margin-top: 0; }
+.brand-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 28px 0 8px; }
+.brand-logos figure { margin: 0; }
+.bl-tile { aspect-ratio: 4 / 3; border-radius: var(--radius); background: var(--blue); display: grid; place-items: center; padding: 14%; margin-bottom: 14px; }
+.bl-tile img { width: 100%; height: auto; max-height: 100%; }
+.bl-tile img.bl-icon { width: 46%; }
+.brand-logos figcaption { font-size: .98rem; color: var(--navy-70); line-height: 1.55; }
+.brand-logos figcaption strong, .swatches strong { display: block; color: var(--navy); margin-bottom: 4px; }
+.swatches { list-style: none; padding: 0; margin: 28px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; }
+.swatches li { display: flex; gap: 18px; align-items: flex-start; color: var(--navy-70); font-size: 1rem; line-height: 1.6; }
+.swatches .sw { flex-shrink: 0; width: 64px; height: 64px; border-radius: 18px; }
+.swatches .sw-light { box-shadow: inset 0 0 0 1.5px var(--navy-15); }
+.swatches code { font-family: inherit; font-weight: 500; color: var(--navy-70); margin-left: 6px; }
+.type-sample { display: grid; gap: 6px; margin: 26px 0 30px; padding: 30px 32px; border-radius: var(--radius); background: var(--white); border: 1.5px solid var(--navy-10); }
+.ts-label { font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-70); }
+.ts-head { font-family: var(--font-head); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2rem); color: var(--bordeaux); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 18px; }
+.ts-body { font-size: 1.15rem; color: var(--navy); }
+.stats.stats-2 { grid-template-columns: 1fr 1fr; }
+.case-result-line { margin-top: 24px; }
+.case-result-line strong { color: var(--navy); }
+.cta-slogan { font-family: var(--font-head); font-weight: 700; color: var(--navy) !important; }
+@media (max-width: 720px) {
+  .brand-logos, .swatches, .stats.stats-2 { grid-template-columns: 1fr; }
 }
