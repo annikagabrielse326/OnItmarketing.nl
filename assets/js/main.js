@@ -121,6 +121,7 @@
       slots.forEach(function (slot) { group.appendChild(slot); });
       var copy = group.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
+      copy.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; });
       track.appendChild(group);
       track.appendChild(copy);
       logos.appendChild(track);

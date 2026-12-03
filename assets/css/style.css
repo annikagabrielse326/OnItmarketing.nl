@@ -496,6 +496,11 @@ html:not(.js) .vt-card { display: none; }
   font-weight: 600; font-size: 1rem; color: var(--navy-70);
 }
 .logo-slot img { max-height: 60%; width: auto; }
+/* Echt klantlogo: geen stippelrand, wel klikbaar naar de case */
+.logo-slot.logo-real { border-color: transparent; text-decoration: none; transition: opacity .25s ease; }
+.logo-slot.logo-real { min-width: 0; overflow: hidden; }
+.logo-slot.logo-real img { width: auto; height: 82%; max-width: 100%; object-fit: contain; }
+.logo-slot.logo-real:hover { opacity: .75; }
 
 /* Bewegende logoband: main.js zet de logo's in twee identieke groepen
    die eindeloos naar links schuiven. Vakjes houden dezelfde maat als in het raster. */
