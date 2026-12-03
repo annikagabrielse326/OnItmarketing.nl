@@ -60,19 +60,6 @@
     reveals.forEach(function (el) { el.classList.add("visible"); });
   }
 
-  /* ---------- Groeigrafiek: tekent zich zodra hij in beeld komt ---------- */
-  var growths = document.querySelectorAll("[data-growth]");
-  if ("IntersectionObserver" in window) {
-    var gio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add("is-drawn"); gio.unobserve(entry.target); }
-      });
-    }, { threshold: 0.35 });
-    growths.forEach(function (el) { gio.observe(el); });
-  } else {
-    growths.forEach(function (el) { el.classList.add("is-drawn"); });
-  }
-
   /* ---------- Kernwaarden: koppen met uitlegkaart ----------
      Desktop: klik op een kop en de uitleg verschijnt in de kaart rechts.
      Mobiel: de uitleg klapt open onder de kop (nog eens tikken sluit hem). */
