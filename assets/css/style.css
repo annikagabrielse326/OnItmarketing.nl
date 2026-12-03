@@ -276,6 +276,10 @@ strong { font-weight: 700; }
   background: url("../img/onit-beeldmerk.svg") center / contain no-repeat; opacity: .1;
 }
 .vt-photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Meerdere foto's (dienstpagina's): de foto van de actieve kop vervaagt in beeld */
+.vt-photos { position: relative; width: 68%; aspect-ratio: 4 / 5; }
+.vt-photos .vt-photo { position: absolute; inset: 0; width: 100%; aspect-ratio: auto; opacity: 0; transition: opacity .4s ease; }
+.vt-photos .vt-photo.is-shown { opacity: 1; }
 .vt-card {
   position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 54%;
   padding: 36px 34px; border-radius: var(--radius-lg);
@@ -293,7 +297,9 @@ html:not(.js) .vt-card { display: none; }
   .vt-media { min-height: 0; order: -1; }
   .vt-card { display: none; }
   .vt-photo { width: 100%; aspect-ratio: 16 / 10; }
-  .vt-media:has(.vt-photo:empty) { display: none; }
+  .vt-media:has(> .vt-photo:empty) { display: none; }
+  .vt-photos { width: 100%; aspect-ratio: 16 / 10; }
+  .vt-media:has(.vt-photo.is-shown:empty) { display: none; }
   .js .vt-item.is-active .vt-panel { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
   .vt-item.is-active .vt-panel, .js .vt-item.is-active .vt-panel { background: var(--blue); padding: 0 18px 22px; }
   .vt-head { padding: 16px 0; }

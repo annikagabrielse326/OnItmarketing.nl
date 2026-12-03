@@ -69,6 +69,7 @@
     var card = block.querySelector(".vt-card");
     var cardTitle = block.querySelector(".vt-card-title");
     var cardText = block.querySelector(".vt-card-text");
+    var photos = block.querySelectorAll(".vt-photos .vt-photo"); // per kop een eigen foto (dienstpagina's)
     var timer;
 
     function select(item, allowClose) {
@@ -78,7 +79,10 @@
         el.classList.toggle("is-active", on);
         el.querySelector(".vt-head").setAttribute("aria-expanded", String(on));
       });
-      if (closing || !card) return;
+      if (closing) return;
+      var index = Array.prototype.indexOf.call(items, item);
+      photos.forEach(function (photo, i) { photo.classList.toggle("is-shown", i === index); });
+      if (!card) return;
       var title = item.querySelector(".vt-label").textContent;
       var text = item.querySelector(".vt-panel p").innerHTML;
       if (cardTitle.textContent === title) return;
