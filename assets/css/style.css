@@ -352,15 +352,11 @@ html:not(.js) .vt-card { display: none; }
 .photo-card .btn-navy:hover { background: var(--cream); color: var(--navy); }
 .photo-card .result { color: var(--cream); border-color: var(--blue); }
 .photo-card p { color: var(--cream-80); }
-.photo-card::after {
-  /* waas die over de andere kaart valt bij hover */
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: var(--blue); opacity: 0; transition: opacity .45s ease;
-}
-.photo-card .sc-bg, .photo-card .sc-content { transition: filter .45s ease; }
-@media (hover: hover) and (min-width: 721px) {
-  .photo-cards:hover .photo-card:not(:hover)::after { opacity: .62; }
-  .photo-cards:hover .photo-card:not(:hover) .sc-bg { filter: grayscale(.8); }
+/* Hover: het vak komt iets omhoog met een zachte schaduw (zelfde effect als de case-vakken).
+   'translate' i.p.v. transform, zodat de scroll-animatie het niet overschrijft. */
+.photo-card, .js .photo-card.reveal { transition: opacity .7s ease, transform .7s ease, translate .3s ease, box-shadow .3s ease; }
+@media (hover: hover) {
+  .photo-card:hover { translate: 0 -6px; box-shadow: var(--shadow); }
 }
 
 /* ---------- Check list ---------- */
