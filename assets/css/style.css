@@ -684,6 +684,13 @@ html:not(.js) .vt-card { display: none; }
 .section.tight-top { padding-top: 0; }
 .visual-panel { position: relative; overflow: hidden; background: var(--blue); border-radius: var(--radius-lg); padding: 56px 44px; }
 .visual-panel .illus { margin: 0 auto; }
+/* Fotovak naast de diensten (diensten.html). Zolang er geen foto in staat: lichtblauw met beeldmerk. */
+.service-photo { position: relative; overflow: hidden; background: var(--blue); border-radius: var(--radius-lg); aspect-ratio: 1 / 1; }
+.service-photo img { width: 100%; height: 100%; object-fit: cover; }
+.service-photo:empty::after {
+  content: ""; position: absolute; width: 46%; aspect-ratio: 323 / 251; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: url("../img/onit-beeldmerk.svg") center / contain no-repeat; opacity: .14;
+}
 .service-row + .service-row { margin-top: 112px; }
 .service-row.reverse .service-text { order: 2; }
 .service-text .result { font-size: 1.2rem; font-weight: 600; line-height: 1.5; border-left: 4px solid var(--bordeaux); padding-left: 18px; margin: 4px 0 24px; }

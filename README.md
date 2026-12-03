@@ -47,6 +47,7 @@ Alle tijdelijke teksten staan tussen vierkante haken. Zoek in alle bestanden op 
 - **Cases**: vervang het blok `case-visual` door een `<img>` van het project.
 - **Dienstkaarten op de homepage** (blok "Geen tijd voor marketing?"): zet een foto in het lege blok `<div class="sc-bg" aria-hidden="true"></div>`, bijv. `<div class="sc-bg" aria-hidden="true"><img src="assets/img/dienst-social-media.jpg" alt=""></div>`. Staand formaat werkt het best. De donkere overgang onderaan houdt de tekst leesbaar.
 - **Waardenblok** (`index.html` en `over-ons.html`): zet een foto in het lege blok `<div class="vt-photo"></div>`, bijv. `<div class="vt-photo"><img src="assets/img/waarden.jpg" alt="Naomi en Annika aan het werk"></div>`. Staand formaat werkt het best (4:5). Op een telefoon verschijnt de foto boven de koppen zodra hij erin staat.
+- **Dienstenpagina** (`diensten.html`): zet bij Social media beheer en Website ontwikkeling een foto in het lege blok `<div class="service-photo reveal"></div>`, bijv. `<div class="service-photo reveal"><img src="assets/img/dienst-social.jpg" alt="Korte omschrijving van de foto"></div>`. Vierkant formaat werkt het best (1:1); de foto wordt netjes bijgesneden.
 
 ## Contactformulier
 
