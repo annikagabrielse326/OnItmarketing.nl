@@ -347,6 +347,10 @@ html:not(.js) .vt-card { display: none; }
   background: linear-gradient(to top, rgba(20, 29, 36, .95) 0%, rgba(20, 29, 36, .86) 55%, rgba(20, 29, 36, .45) 78%, rgba(20, 29, 36, 0) 96%);
 }
 .photo-card .sc-content { position: relative; padding: 44px 44px 40px; display: flex; flex-direction: column; }
+@media (min-width: 981px) {
+  .photo-cards.grid-3 .sc-content { padding: 36px 30px 34px; }
+  .photo-cards.grid-3 .photo-card h3 { font-size: 1.4rem; }
+}
 .photo-card h3 { color: var(--blue); }
 .photo-card .btn-navy { background: var(--blue); color: var(--navy); }
 .photo-card .btn-navy:hover { background: var(--cream); color: var(--navy); }
@@ -440,6 +444,7 @@ html:not(.js) .vt-card { display: none; }
 .filter button:hover { border-color: var(--navy); }
 .filter button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--cream); }
 .case-card[hidden] { display: none; }
+.filter-empty { color: var(--navy-70); font-size: 1.08rem; margin: 0 0 24px; }
 
 /* Case detail */
 .case-hero-visual { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }

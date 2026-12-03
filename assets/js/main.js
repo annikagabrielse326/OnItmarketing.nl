@@ -129,6 +129,7 @@
   if (filter) {
     var buttons = filter.querySelectorAll("button");
     var cards = document.querySelectorAll(".case-card[data-dienst]");
+    var empty = document.querySelector(".filter-empty");
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var value = btn.getAttribute("data-filter");
@@ -138,6 +139,8 @@
           card.hidden = value !== "alle" && diensten.indexOf(value) === -1;
           if (!card.hidden) card.classList.add("visible");
         });
+        // Nog geen cases voor deze dienst: toon een korte melding
+        if (empty) empty.hidden = Array.prototype.some.call(cards, function (card) { return !card.hidden; });
       });
     });
   }

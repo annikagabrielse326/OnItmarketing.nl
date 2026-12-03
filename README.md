@@ -20,6 +20,7 @@ Ga daarna naar http://localhost:8000.
 | `diensten.html` | Overzicht diensten |
 | `social-media-beheer.html` | Social media beheer |
 | `website-ontwikkeling.html` | Website ontwikkeling |
+| `huisstijl-ontwikkeling.html` | Huisstijl ontwikkeling |
 | `cases.html` | Cases-overzicht met filter |
 | `case-1.html`, `case-2.html`, `case-3.html` | Case-detailpagina's (sjabloon) |
 | `over-ons.html` | Over ons |
