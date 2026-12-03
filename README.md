@@ -80,11 +80,11 @@ Volgens het huisstijlhandboek. De kleuren staan bovenaan in `assets/css/style.cs
   2. Voeg bovenaan `style.css` een `@font-face` toe per bestand.
   3. Pas `--font-head` en `--font` in `:root` aan en haal de Google Fonts-regel weg uit de `<head>` van elke pagina.
 - **Logo's** in `assets/img/` (vector, uit het handboek gehaald):
-  - `logo.svg`: primair logo in beige, voor donkere achtergronden (footer).
-  - `logo-donker.svg`: primair logo in bordeaux, voor lichte achtergronden.
-  - `logo-woordmerk-donker.svg` en `logo-woordmerk.svg`: secundair logo zonder "MARKETING" (header) in bordeaux en beige.
-  - `beeldmerk.svg`: tertiair logo "It", gebruikt als subtiel watermerk.
-  - `favicon.svg`: "It" in bordeaux op lichtblauw.
+  - `onit-logo-beige.svg`: primair logo in beige, voor donkere achtergronden (footer).
+  - `onit-logo-bordeaux.svg`: primair logo in bordeaux, voor lichte achtergronden.
+  - `onit-woordmerk-bordeaux.svg` en `onit-woordmerk-beige.svg`: secundair logo zonder "MARKETING" (header) in bordeaux en beige.
+  - `onit-beeldmerk.svg`: tertiair logo "It", gebruikt als subtiel watermerk.
+  - `onit-icoon.svg`: het websiteicoon (favicon), tertiair logo "It" in bordeaux op een lichtblauwe cirkel. Daarnaast `favicon.ico` in de hoofdmap en PNG-versies (`onit-icoon-32.png`, `onit-icoon-192.png`, `onit-apple-touch-icon.png`) voor browsers en telefoons.
 - **Merkteken**: het streepje boven de "It" uit het logo staat boven de belangrijkste koppen en in de beeldelementen.
 - **Tone of voice**: we spreken de lezer aan met "je", schrijven over onszelf in de wij-vorm, beginnen bij de behoefte van de ondernemer en gebruiken op de website geen emoji's. De slogan is "You name it, we're OnIt!". Onze naam schrijven we als "OnIt. Marketing" of kort "OnIt.".
 
