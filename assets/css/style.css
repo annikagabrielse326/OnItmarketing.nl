@@ -78,12 +78,6 @@ h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; letter-spacing: -.0
 /* Accentwoord in een kop: donkerblauw naast bordeaux */
 .accent { color: var(--navy); }
 
-/* Het streepje uit het logo als merkteken boven de belangrijkste koppen */
-.page-hero h1::before, .section-head h2::before, .cta-box h2::before, .article-cta h2::before {
-  content: ""; display: block; width: 64px; height: 9px; border-radius: 999px;
-  background: var(--bordeaux); margin-bottom: .8em;
-}
-.page-hero h1::before { width: 84px; height: 11px; }
 
 p { margin: 0 0 1.1em; }
 a { color: inherit; }
@@ -423,14 +417,12 @@ html:not(.js) .vt-card { display: none; }
   content: ""; position: absolute; width: 46%; aspect-ratio: 323 / 251; right: -8%; bottom: -14%;
   background: url("../img/onit-beeldmerk.svg") center / contain no-repeat; opacity: .1; filter: brightness(0) invert(1);
 }
-.case-visual .cv-bar { position: relative; z-index: 1; width: 22%; height: 7px; border-radius: 999px; background: var(--blue); margin-left: 14%; }
 .case-visual .cv-logo {
   position: relative; z-index: 1; width: 36%; aspect-ratio: 1; border-radius: 26%;
   background: var(--cream); color: var(--navy); display: grid; place-items: center; text-align: center;
   font-weight: 700; font-size: clamp(.95rem, 1.6vw, 1.1rem); padding: 10px; line-height: 1.3;
 }
 .case-visual.mint { background: var(--blue); }
-.case-visual.mint .cv-bar { background: var(--bordeaux); }
 .case-visual.mint::after { filter: none; opacity: .09; }
 .case-visual.coral { background: var(--navy); }
 .case-visual .cv-logo.cv-icon { width: 30%; color: var(--bordeaux); }
@@ -519,10 +511,8 @@ html:not(.js) .vt-card { display: none; }
 }
 .member-photo img { width: 100%; height: 100%; object-fit: cover; }
 .member-photo .initial { position: relative; z-index: 1; font-family: var(--font-head); font-size: clamp(5rem, 11vw, 8rem); font-weight: 800; line-height: 1; color: var(--cream); }
-.member-photo .bar { width: 14%; height: 12px; border-radius: 999px; background: var(--blue); }
 .member.mint .member-photo { background: var(--blue); }
 .member.mint .member-photo .initial { color: var(--bordeaux); }
-.member.mint .member-photo .bar { background: var(--bordeaux); }
 .member figcaption { padding: 32px 34px 36px; }
 .member h3 { font-size: 1.5rem; font-weight: 700; color: var(--bordeaux); margin-bottom: .25em; }
 .member .role { font-weight: 600; color: var(--navy); margin-bottom: 1em; font-size: 1.08rem; }
@@ -568,7 +558,6 @@ html:not(.js) .vt-card { display: none; }
   .blog-card:hover { translate: 0 -6px; box-shadow: var(--shadow); }
 }
 /* Omslagfoto van een blog; zolang die er niet is: gekleurd vlak met balkje en beeldmerk */
-.blog-visual .cv-bar { position: absolute; top: 30px; left: 30px; width: 64px; margin: 0; }
 .blog-visual img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
 .blog-card .case-visual { aspect-ratio: 16 / 9; }
 .blog-card .blog-body { padding: 28px 30px 32px; display: flex; flex-direction: column; flex: 1; }
@@ -686,8 +675,6 @@ html:not(.js) .vt-card { display: none; }
 .mk-calendar .cal-grid span.n { background: var(--navy); }
 
 /* Merk-elementen: het streepje uit het logo */
-.mk-bar { width: 100%; aspect-ratio: 4.5 / 1; border-radius: 999px; background: var(--bordeaux); }
-.mk-bar.alt { background: var(--navy); }
 .mk-bubble { padding: 16px 22px; border-radius: 22px 22px 22px 6px; background: var(--bordeaux); color: var(--cream); font-weight: 700; font-size: 1.05rem; line-height: 1.3; box-shadow: var(--shadow); white-space: nowrap; }
 .mk-palette { padding: 18px; width: 40%; }
 .mk-palette .pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
