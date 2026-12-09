@@ -151,13 +151,15 @@
   }
 
   /* ---------- Contactformulier ----------
-     Zet in contact.html bij het formulier de action op je eigen Formspree-adres
-     (bijv. https://formspree.io/f/abcdwxyz). Zolang dat niet is ingesteld, opent
-     het formulier het e-mailprogramma van de bezoeker met een ingevuld bericht. */
+     Het formulier verstuurt via Google Apps Script (zie README, "Contactformulier").
+     Zet in contact.html bij action de web-app-URL. Zolang die er niet staat, opent
+     het formulier het e-mailprogramma van de bezoeker met het bericht al ingevuld. */
   var form = document.getElementById("contact-form");
   if (form) {
     var status = form.querySelector(".form-status");
     var MAIL_TO = form.getAttribute("data-mailto") || "";
+    var SUCCESS_URL = form.getAttribute("data-success") || "";
+    var submitBtn = form.querySelector('button[type="submit"]');
 
     var setStatus = function (msg, type) {
       status.textContent = msg;
@@ -184,16 +186,22 @@
       var data = new FormData(form);
       var action = form.getAttribute("action") || "";
 
-      if (action.indexOf("formspree.io/f/") !== -1 && action.indexOf("JOUW-CODE") === -1) {
+      if (/^https:\/\/script\.google\.com\/macros\/s\//.test(action)) {
+        // Spamval ingevuld: doe alsof het gelukt is, maar verstuur niets.
+        if (data.get("website")) { window.location.href = SUCCESS_URL; return; }
         setStatus("Bezig met versturen...");
-        fetch(action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-          .then(function (res) {
-            if (!res.ok) throw new Error("Verzenden mislukt");
+        submitBtn.disabled = true;
+        fetch(action, { method: "POST", body: new URLSearchParams(data) })
+          .then(function (res) { return res.json(); })
+          .then(function (json) {
+            if (!json || !json.ok) throw new Error("Verzenden mislukt");
             form.reset();
+            if (SUCCESS_URL) { window.location.href = SUCCESS_URL; return; }
             setStatus("Bedankt voor je bericht. We nemen zo snel mogelijk contact met je op.", "success");
           })
           .catch(function () {
-            setStatus("Er ging iets mis. Mail ons gerust direct via " + MAIL_TO + ".", "error");
+            submitBtn.disabled = false;
+            setStatus("Er ging iets mis bij het versturen. Probeer het nog eens of mail ons direct via " + MAIL_TO + ".", "error");
           });
         return;
       }

@@ -30,6 +30,7 @@ Ga daarna naar http://localhost:8000.
 | `contact.html` | Contact met formulier |
 | `disclaimer.html`, `algemene-voorwaarden.html`, `privacyverklaring.html` | Juridisch |
 | `404.html` | Pagina niet gevonden |
+| `bedankt.html` | Bedankpagina na het contactformulier (niet in Google) |
 
 De header en footer staan op elke pagina. Pas je iets aan in het menu of de footer, doe dat dan op alle pagina's (zoek-en-vervang in je editor werkt het snelst).
 
@@ -37,7 +38,6 @@ De header en footer staan op elke pagina. Pas je iets aan in het menu of de foot
 
 Alle tijdelijke teksten staan tussen vierkante haken. Zoek in alle bestanden op `[` om ze te vinden.
 
-- `[e-mailadres]`: jullie e-mailadres (header, footer, contactpagina, privacyverklaring).
 - `[telefoonnummer]`: footer en contactpagina.
 - `[KvK-nummer]` en `[datum]`: juridische pagina's.
 - Cases: `[Klantnaam]`, `[Resultaat in één zin]`, probleem, aanpak, `[cijfer]`, review. Op de homepage, `cases.html`, de dienstpagina's en `case-1/2/3.html`.
@@ -56,12 +56,23 @@ Alle tijdelijke teksten staan tussen vierkante haken. Zoek in alle bestanden op 
 
 ## Contactformulier
 
-Een website met alleen HTML kan zelf geen e-mail versturen. Het formulier is klaar voor [Formspree](https://formspree.io) (er is een gratis abonnement):
+Het formulier op `contact.html` stuurt berichten via Google Apps Script naar **info@onitmarketing.nl**. Elk bericht komt ook als regel in een Google Sheet. Na het versturen gaat de bezoeker naar `bedankt.html`. Er zit een onzichtbare spamval in het formulier.
 
-1. Maak een account en een formulier aan.
-2. Vervang in `contact.html` `JOUW-CODE` in `action="https://formspree.io/f/JOUW-CODE"` door je eigen code.
+Eenmalig instellen (ingelogd als **info@onitmarketing.nl**, ca. 10 minuten):
 
-Zolang dat niet is ingesteld, opent het formulier het e-mailprogramma van de bezoeker met het bericht al ingevuld.
+1. Ga naar [sheets.new](https://sheets.new) en noem de sheet bijvoorbeeld "Contactformulier website".
+2. Kies in het menu **Extensies → Apps Script**.
+3. Verwijder de voorbeeldcode en plak de hele inhoud van `google-apps-script/contactformulier.gs`. Klik op het opslaan-icoon.
+4. Kies bovenaan de functie `testMail` en klik op **Uitvoeren**. Geef toestemming (bij "Google heeft deze app niet geverifieerd": **Geavanceerd → Ga naar … (onveilig)**; dat is normaal voor je eigen script). Er komt nu een testmail binnen op info@onitmarketing.nl en een regel in de sheet.
+5. Klik rechtsboven op **Implementeren → Nieuwe implementatie**. Kies bij het tandwiel **Web-app**.
+   - Uitvoeren als: **Ik (info@onitmarketing.nl)**
+   - Wie heeft toegang: **Iedereen**
+6. Klik op **Implementeren** en kopieer de **web-app-URL** (begint met `https://script.google.com/macros/s/` en eindigt op `/exec`).
+7. Vervang in `contact.html` `PLAK-HIER-DE-WEB-APP-URL` (bij `action="..."`) door die URL. Of stuur de URL door, dan zet Claude hem erin.
+
+Pas je later het script aan? Kies dan **Implementeren → Implementaties beheren → bewerken (potlood) → Versie: Nieuwe versie**. Zo blijft de URL hetzelfde.
+
+Zolang de URL niet is ingevuld, opent het formulier het e-mailprogramma van de bezoeker met het bericht al ingevuld.
 
 ## Google Analytics
 
