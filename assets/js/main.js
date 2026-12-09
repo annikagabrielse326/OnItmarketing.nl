@@ -186,7 +186,7 @@
       var data = new FormData(form);
       var action = form.getAttribute("action") || "";
 
-      if (/^https:\/\/script\.google\.com\/macros\/s\//.test(action)) {
+      if (/^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\//.test(action)) {
         // Spamval ingevuld: doe alsof het gelukt is, maar verstuur niets.
         if (data.get("website")) { window.location.href = SUCCESS_URL; return; }
         setStatus("Bezig met versturen...");

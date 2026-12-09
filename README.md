@@ -68,11 +68,11 @@ Eenmalig instellen (ingelogd als **info@onitmarketing.nl**, ca. 10 minuten):
    - Uitvoeren als: **Ik (info@onitmarketing.nl)**
    - Wie heeft toegang: **Iedereen**
 6. Klik op **Implementeren** en kopieer de **web-app-URL** (begint met `https://script.google.com/macros/s/` en eindigt op `/exec`).
-7. Vervang in `contact.html` `PLAK-HIER-DE-WEB-APP-URL` (bij `action="..."`) door die URL. Of stuur de URL door, dan zet Claude hem erin.
+7. Zet die URL in `contact.html` bij `action="..."` van het formulier. **Dit is al gedaan**; alleen nodig als je ooit een nieuwe implementatie maakt.
 
 Pas je later het script aan? Kies dan **Implementeren → Implementaties beheren → bewerken (potlood) → Versie: Nieuwe versie**. Zo blijft de URL hetzelfde.
 
-Zolang de URL niet is ingevuld, opent het formulier het e-mailprogramma van de bezoeker met het bericht al ingevuld.
+Staat er bij `action` geen Apps Script-URL, dan opent het formulier het e-mailprogramma van de bezoeker met het bericht al ingevuld.
 
 ## Google Analytics
 
