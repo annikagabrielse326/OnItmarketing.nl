@@ -135,6 +135,7 @@ strong { font-weight: 700; }
   border-bottom: 1px solid rgba(255, 248, 248, .16);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
+.container.header-inner { max-width: none; padding: 0 clamp(24px, 3vw, 48px); }
 .brand { display: block; flex-shrink: 0; }
 .brand img { height: 40px; width: auto; }
 
