@@ -132,7 +132,7 @@ strong { font-weight: 700; }
   position: sticky; top: 0; z-index: 100;
   height: var(--header-h);
   background: var(--bordeaux); color: var(--blue);
-  border-bottom: 1px solid rgba(180, 218, 250, .18);
+  border-bottom: 1px solid rgba(255, 248, 248, .16);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
 .brand { display: block; flex-shrink: 0; }
@@ -144,19 +144,19 @@ strong { font-weight: 700; }
 .nav-link {
   display: flex; align-items: center; gap: 6px;
   padding: 10px 16px; border-radius: 999px;
-  color: var(--blue); text-decoration: none; font-weight: 600; font-size: 1rem;
+  color: var(--cream); text-decoration: none; font-weight: 600; font-size: 1rem;
   transition: color .2s, background-color .2s;
 }
-.nav-link:hover { background: rgba(180, 218, 250, .16); }
+.nav-link:hover { background: rgba(255, 248, 248, .14); }
 .nav-link[aria-current="page"], .has-dropdown.is-current > .nav-item-row > .nav-link { color: var(--bordeaux); background: var(--blue); }
 
 .nav-item-row { display: flex; align-items: center; }
 .dropdown-toggle {
   display: grid; place-items: center; width: 34px; height: 34px; margin-left: -10px;
-  border: 0; background: transparent; color: var(--blue); cursor: pointer; border-radius: 50%;
+  border: 0; background: transparent; color: var(--cream); cursor: pointer; border-radius: 50%;
 }
 .dropdown-toggle svg { width: 16px; height: 16px; transition: transform .25s ease; }
-.dropdown-toggle:hover { color: #fff; }
+.dropdown-toggle:hover { color: var(--blue); }
 
 .dropdown {
   position: absolute; top: calc(100% + 12px); left: 50%; transform: translate(-50%, 8px);
@@ -748,7 +748,7 @@ html:not(.js) .vt-card { display: none; }
   .nav-link { padding: 16px 14px; font-size: 1.2rem; border-radius: 14px; }
   .nav-item-row { justify-content: space-between; }
   .nav-item-row .nav-link { flex: 1; }
-  .dropdown-toggle { width: 52px; height: 52px; margin: 0; background: rgba(180, 218, 250, .16); border-radius: 14px; }
+  .dropdown-toggle { width: 52px; height: 52px; margin: 0; background: rgba(255, 248, 248, .14); border-radius: 14px; }
   .dropdown-toggle svg { width: 20px; height: 20px; }
   .dropdown {
     position: static; transform: none; min-width: 0; box-shadow: none; background: transparent;
@@ -758,8 +758,8 @@ html:not(.js) .vt-card { display: none; }
   .has-dropdown.open .dropdown { display: block; transform: none; }
   .has-dropdown:hover .dropdown-toggle svg { transform: none; }
   .has-dropdown.open .dropdown-toggle svg { transform: rotate(180deg); }
-  .dropdown a { font-size: 1.08rem; color: var(--blue); }
-  .dropdown a:hover, .dropdown a[aria-current="page"] { background: rgba(180, 218, 250, .16); }
+  .dropdown a { font-size: 1.08rem; color: var(--cream); }
+  .dropdown a:hover, .dropdown a[aria-current="page"] { background: rgba(255, 248, 248, .14); }
   .dropdown a[aria-current="page"] { background: var(--blue); color: var(--bordeaux); }
   .header-cta { display: flex; margin: 20px 0 0; width: 100%; padding: 18px; font-size: 1.05rem; }
   body.menu-open { overflow: hidden; }
