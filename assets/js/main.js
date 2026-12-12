@@ -225,6 +225,33 @@
     });
   }
 
+  /* ---------- Scroll-hero homepage: "You name it," maakt plaats voor "We're OnIt!" ---------- */
+  (function () {
+    var sec = document.getElementById("hero-scroll");
+    if (!sec || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var one = sec.querySelectorAll(".hs-one .hs-w"), two = sec.querySelectorAll(".hs-two .hs-w");
+    var bar = sec.querySelector(".hs-bar"), hint = sec.querySelector(".hs-hint");
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var seg = function (p, a, b) { return ease(clamp((p - a) / (b - a))); };
+    var started = false, ticking = false;
+    function render() {
+      ticking = false;
+      var dist = sec.offsetHeight - sec.querySelector(".hs-stage").offsetHeight;
+      var p = clamp(-sec.getBoundingClientRect().top / dist);
+      if (p > 0 && !started) { started = true; one.forEach(function (w) { w.style.animation = "none"; }); }
+      if (started) one.forEach(function (w, i) { w.style.transform = "translateY(" + (seg(p, i * .06, .42 + i * .06) * 190) + "%)"; });
+      two.forEach(function (w, i) { w.style.transform = "translateY(" + ((seg(p, .3 + i * .08, .7 + i * .08) - 1) * 190) + "%)"; });
+      var bp = seg(p, .74, .96);
+      bar.style.transform = "translateY(" + ((1 - bp) * -60) + "%) scaleX(" + bp + ")";
+      hint.style.opacity = 1 - clamp(p * 4);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    render();
+  })();
+
   /* ---------- Jaartal ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();

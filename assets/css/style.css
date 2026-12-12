@@ -209,8 +209,6 @@ strong { font-weight: 700; }
 .page-hero.compact { padding: 84px 0 92px; }
 .page-hero.compact h1 { max-width: 17em; }
 
-.home-hero { padding: 104px 0 140px; }
-.home-hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
 
 /* ---------- Sections ---------- */
 .section { padding: 112px 0; }
@@ -783,9 +781,7 @@ html:not(.js) .vt-card { display: none; }
   .container { padding: 0 16px; }
   body { font-size: 1rem; }
   h1 { font-size: clamp(1.75rem, 7.4vw, 2.3rem); }
-  .home-hero h1 { font-size: clamp(2rem, 8.6vw, 2.6rem); }
   .page-hero, .page-hero.compact { padding: 56px 0 72px; }
-  .home-hero { padding: 56px 0 88px; }
   .section-navy { margin: 0 8px; }
   .btn-row .btn { width: 100%; }
   .grid-2, .grid-3, .team, .stats, .field-row { grid-template-columns: 1fr; }
@@ -860,3 +856,34 @@ html:not(.js) .vt-card { display: none; }
 .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-card { position: relative; }
 .form-card button[disabled] { opacity: .6; cursor: progress; }
+
+/* ---------- Scroll-hero (homepage) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero-scroll { position: relative; height: calc(100svh - var(--header-h) + 70vh); background: var(--blue); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+.hs-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); min-height: 420px; display: grid; place-items: center; overflow: hidden; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+.hs-stage::after { content: ""; position: absolute; width: 440px; aspect-ratio: 323 / 251; right: -80px; bottom: -170px; pointer-events: none; background: url("../img/onit-beeldmerk.svg") center / contain no-repeat; opacity: .05; }
+.hs-title { margin: 0; display: grid; font-family: var(--font-head); font-weight: 800; color: var(--bordeaux); font-size: clamp(2.6rem, 9.2vw, 8.4rem); line-height: 1; letter-spacing: -.01em; text-align: center; }
+.hs-line { grid-area: 1 / 1; display: flex; justify-content: center; align-items: baseline; gap: .28em; white-space: nowrap; padding: .36em .1em .2em; overflow: hidden; }
+@media (max-width: 700px) { .hs-stage::after { width: 300px; right: -60px; bottom: -60px; } .hs-title { font-size: 11.5vw; } }
+.hs-w { display: inline-flex; align-items: baseline; will-change: transform; }
+.hs-two .hs-w { transform: translateY(-190%); }
+.hs-logo { height: .94em; width: auto; overflow: visible; display: block; position: relative; top: .03em; }
+.hs-excl { margin-left: .04em; color: var(--bordeaux); }
+.hs-bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.hs-hint { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; font-size: .9rem; font-weight: 600; color: var(--navy-70); }
+.hs-hint i { width: 2px; height: 34px; border-radius: 2px; background: var(--navy-15); position: relative; overflow: hidden; }
+.hs-hint i::after { content: ""; position: absolute; left: 0; right: 0; top: -40%; height: 40%; background: var(--bordeaux); animation: hsHint 1.6s ease-in-out infinite; }
+@keyframes hsHint { to { top: 100%; } }
+/* binnenkomst van 'You name it' bij laden */
+.hs-one .hs-w { animation: hsIn .7s cubic-bezier(.2,.8,.2,1) both; }
+.hs-one .hs-w:nth-child(2) { animation-delay: .12s; }
+.hs-one .hs-w:nth-child(3) { animation-delay: .24s; }
+@keyframes hsIn { from { transform: translateY(190%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll { height: auto; }
+  .hs-stage { position: relative; top: 0; height: 70svh; }
+  .hs-one { visibility: hidden; }
+  .hs-two .hs-w { transform: none; }
+  .hs-bar { transform: none; }
+  .hs-hint { display: none; }
+}
